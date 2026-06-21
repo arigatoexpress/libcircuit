@@ -1,17 +1,16 @@
 [project]
-name = "project-name"
-version = "0.0.0"
-description = "Composable, model-agnostic, deployment-agnostic."
+name = "libcircuit"
+version = "0.1.0"
+description = "Composable, deployment-agnostic circuit breaker and kill-switch library."
 requires-python = ">=3.11"
-dependencies = []                      # core has ZERO deps; providers are optional extras
+dependencies = []                      # core has ZERO deps; notifiers/stores are pluggable extras
 
 [project.optional-dependencies]
-anthropic = ["anthropic>=0.40"]
-openai = ["openai>=1.40"]
+redis = ["redis>=5"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-project = "src.__main__:main"
+libcircuit = "src.__main__:main"
 
 [tool.ruff]
 line-length = 100
